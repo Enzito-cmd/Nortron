@@ -16,6 +16,7 @@ public class RaceHUD : MonoBehaviour
     [SerializeField] private Color statusColor = Color.white;
     [SerializeField] private Color winColor = new Color(0.3f, 1f, 0.4f);
     [SerializeField] private Color loseColor = new Color(1f, 0.3f, 0.3f);
+    [SerializeField] private float finishedRaise = 100f;
 
     [Header("Race")]
     [SerializeField] private TMP_Text lapText;
@@ -38,6 +39,15 @@ public class RaceHUD : MonoBehaviour
     private int shownSpeedValue = -1;
     private float nextTextRefresh;
     private float nextPingRefresh;
+    private Vector2 statusPosition;
+
+    private void Awake()
+    {
+        if (statusText != null)
+        {
+            statusPosition = statusText.rectTransform.anchoredPosition;
+        }
+    }
 
     private void Update()
     {
@@ -113,6 +123,9 @@ public class RaceHUD : MonoBehaviour
         {
             return;
         }
+
+        float raise = raceManager.State == RaceState.Finished ? finishedRaise : 0f;
+        statusText.rectTransform.anchoredPosition = statusPosition + Vector2.up * raise;
 
         switch (raceManager.State)
         {

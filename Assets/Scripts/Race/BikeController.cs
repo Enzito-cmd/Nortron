@@ -118,6 +118,7 @@ public class BikeController : NetworkBehaviour
     public string PlayerName => identity != null ? identity.DisplayName : "Player " + Object.InputAuthority.PlayerId;
     public CapsuleCollider Hull => hull;
     public int NextCheckpoint => NextCheckpointIndex;
+    public Color BikeColor => identity != null ? identity.TintColor : Color.white;
     public Vector3 HorizontalVelocity => transform.forward * ForwardSpeed;
     public bool IsBoosting => BoostTimer.IsRunning && BoostTimer.Expired(Runner) == false;
     public float BoostFill => IsBoosting ? (BoostTimer.RemainingTime(Runner) ?? 0f) / boostDuration : 0f;
@@ -639,6 +640,13 @@ public class BikeController : NetworkBehaviour
         }
 
         Vector3 forward = raceManager.GetCheckpoint(NextCheckpointIndex).Center - previousCenter;
+        TrackPath path = TrackPath.Current;
+
+        if (path != null && path.TryGetForward(previousCenter, out Vector3 roadForward))
+        {
+            forward = roadForward;
+        }
+
         forward.y = 0f;
 
         Vector3 position = previousCenter;

@@ -35,6 +35,8 @@ public class PlayerIdentity : NetworkBehaviour
 
     public string DisplayName { get; private set; } = string.Empty;
 
+    public Color TintColor => bikeColors.Length == 0 ? Color.white : bikeColors[ColorIndex % bikeColors.Length];
+
     public override void Spawned()
     {
         DisplayName = Nickname.Value;
